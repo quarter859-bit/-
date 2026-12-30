@@ -1,0 +1,69 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Cairo", "Tajawal", sans-serif;
+  --font-sans: "Tajawal", "Cairo", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --color-cream: #FAF6F0;
+  --color-milk: #FFFDF9;
+  --color-latte: #F1E8DC;
+  --color-biscuit: #E4D6C4;
+  --color-espresso: #2B1D14;
+  --color-walnut: #6B5444;
+  --color-cinnamon: #9C5A2D;
+  --color-cinnamon-hover: #7E4620;
+  --color-sage: #2F5D46;
+  --color-sage-bg: #EBF3EE;
+  --color-amber-warm: #A35D17;
+  --color-amber-bg: #FBF1E3;
+  --color-terracotta: #9A332A;
+  --color-terracotta-bg: #FAECEA;
+
+  --color-roast-bg: #1A130F;
+  --color-roast-card: #241B15;
+  --color-roast-panel: #2E231C;
+  --color-roast-border: #3E3026;
+  --color-steamed: #F4ECE2;
+  --color-almond: #BEA896;
+  --color-caramel: #C98552;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Smooth print stylesheet for PDF grade/behavior export */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #1f1712 !important;
+  }
+  header, nav, .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-card {
+    box-shadow: none !important;
+    border: 1px solid #d4c6b5 !important;
+    break-inside: avoid;
+  }
+}
+
+.print-only {
+  display: none;
+}

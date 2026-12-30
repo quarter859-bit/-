@@ -1,0 +1,266 @@
+{
+  "entities": {
+    "School": {
+      "title": "School",
+      "description": "Iraqi school configuration and privacy settings.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "type": { "type": "string", "enum": ["متوسطة بنين", "متوسطة بنات", "ثانوية بنين", "ثانوية بنات", "إعدادية بنين", "إعدادية بنات"] },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "directorate": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "academicYear": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "gradeVisibility": { "type": "boolean" },
+        "requireApprovalForSensitiveNotes": { "type": "boolean" },
+        "editWindowHours": { "type": "number" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "type", "city", "directorate", "academicYear", "gradeVisibility", "requireApprovalForSensitiveNotes", "editWindowHours", "ownerId", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Non-PII public profile and role assignment for a user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["parent", "teacher", "counselor", "admin"] },
+        "schoolId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "avatarInitials": { "type": "string", "minLength": 1, "maxLength": 6 },
+        "subjectSpecialty": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "role", "schoolId", "avatarInitials", "createdAt", "updatedAt"]
+    },
+    "UserPrivateContact": {
+      "title": "UserPrivateContact",
+      "description": "Isolated PII contact information (email and Iraqi phone number).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Student record linked to a single parent account.",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "gradeLevel": { "type": "string", "enum": ["الأول المتوسط", "الثاني المتوسط", "الثالث المتوسط", "الرابع الإعدادي", "الخامس الإعدادي", "السادس الإعدادي"] },
+        "section": { "type": "string", "enum": ["أ", "ب", "ج", "د"] },
+        "parentUid": { "type": "string", "maxLength": 128 },
+        "parentName": { "type": "string", "maxLength": 120 },
+        "parentPhoneMasked": { "type": "string", "maxLength": 30 },
+        "rollNumber": { "type": "number" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolId", "fullName", "gradeLevel", "section", "parentUid", "parentName", "parentPhoneMasked", "rollNumber", "ownerId", "createdAt", "updatedAt"]
+    },
+    "GradeRecord": {
+      "title": "GradeRecord",
+      "description": "Daily, oral, monthly, or semester grade entry.",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "gradeLevel": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "section": { "type": "string", "enum": ["أ", "ب", "ج", "د"] },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "assessmentType": { "type": "string", "enum": ["يومي", "شفوي", "شهري أول", "شهري ثاني", "نصف السنة", "فصل ثاني"] },
+        "score": { "type": "number" },
+        "maxScore": { "type": "number" },
+        "classAverage": { "type": "number" },
+        "note": { "type": "string", "maxLength": 300 },
+        "teacherUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "parentUid": { "type": "string", "maxLength": 128 },
+        "published": { "type": "boolean" },
+        "date": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolId", "studentId", "studentName", "gradeLevel", "section", "subject", "assessmentType", "score", "maxScore", "classAverage", "note", "teacherUid", "teacherName", "parentUid", "published", "date", "createdAt", "updatedAt"]
+    },
+    "BehaviorLog": {
+      "title": "BehaviorLog",
+      "description": "Positive merit or behavioral warning note.",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "gradeLevel": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "section": { "type": "string", "enum": ["أ", "ب", "ج", "د"] },
+        "type": { "type": "string", "enum": ["positive", "warning"] },
+        "category": { "type": "string", "enum": ["مشاركة", "تفوق", "تعاون", "التزام", "تأخر", "عدم إحضار دفتر", "مخالفة زي", "إزعاج"] },
+        "note": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "teacherUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "parentUid": { "type": "string", "maxLength": 128 },
+        "approvalStatus": { "type": "string", "enum": ["approved", "pending", "hidden"] },
+        "parentAcknowledged": { "type": "boolean" },
+        "date": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolId", "studentId", "studentName", "gradeLevel", "section", "type", "category", "note", "teacherUid", "teacherName", "parentUid", "approvalStatus", "parentAcknowledged", "date", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "One-tap daily attendance status per student.",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "gradeLevel": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "section": { "type": "string", "enum": ["أ", "ب", "ج", "د"] },
+        "date": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "status": { "type": "string", "enum": ["حاضر", "غائب", "متأخر", "مجاز"] },
+        "note": { "type": "string", "maxLength": 200 },
+        "teacherUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "parentUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolId", "studentId", "studentName", "gradeLevel", "section", "date", "status", "note", "teacherUid", "teacherName", "parentUid", "createdAt", "updatedAt"]
+    },
+    "LessonHomework": {
+      "title": "LessonHomework",
+      "description": "Daily lesson summary and homework assignment.",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "gradeLevel": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "section": { "type": "string", "enum": ["أ", "ب", "ج", "د"] },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "summary": { "type": "string", "maxLength": 600 },
+        "homework": { "type": "string", "minLength": 2, "maxLength": 500 },
+        "dueDate": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "photoKey": { "type": "string", "enum": ["library", "science", "honor", "courtyard"] },
+        "teacherUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "date": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolId", "gradeLevel", "section", "subject", "title", "summary", "homework", "dueDate", "photoKey", "teacherUid", "teacherName", "date", "createdAt", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Official school circular, holiday notice, or parent meeting.",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "body": { "type": "string", "minLength": 4, "maxLength": 1000 },
+        "category": { "type": "string", "enum": ["تعميم رسمي", "عطلة", "اجتماع أولياء أمور", "امتحانات", "تكريم"] },
+        "targetGrade": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "pinned": { "type": "boolean" },
+        "photoKey": { "type": "string", "enum": ["library", "science", "honor", "courtyard"] },
+        "date": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolId", "title", "body", "category", "targetGrade", "authorUid", "authorName", "pinned", "photoKey", "date", "createdAt", "updatedAt"]
+    },
+    "MeetingRequest": {
+      "title": "MeetingRequest",
+      "description": "Parent request for a grade review or meeting with school administration.",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "parentUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "parentName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "preferredDate": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "reason": { "type": "string", "minLength": 4, "maxLength": 500 },
+        "status": { "type": "string", "enum": ["قيد المراجعة", "تم التأكيد", "مكتمل"] },
+        "adminReply": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolId", "studentId", "studentName", "parentUid", "parentName", "subject", "preferredDate", "reason", "status", "adminReply", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable log of sensitive changes for administrative accountability.",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "actorRole": { "type": "string", "enum": ["parent", "teacher", "counselor", "admin"] },
+        "action": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "targetType": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "summary": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolId", "actorUid", "actorName", "actorRole", "action", "targetType", "targetId", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/schools/{schoolId}": {
+      "schema": { "$ref": "#/entities/School" },
+      "description": "School metadata and privacy controls."
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public profile and role for each user."
+    },
+    "/users/{uid}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateContact" },
+      "description": "Isolated PII (email, phone) accessible only to owner and admins."
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Student roster scoped to parentUid or staff/admin."
+    },
+    "/grades/{gradeId}": {
+      "schema": { "$ref": "#/entities/GradeRecord" },
+      "description": "Academic grade entries."
+    },
+    "/behaviorLogs/{logId}": {
+      "schema": { "$ref": "#/entities/BehaviorLog" },
+      "description": "Positive merits and behavioral warnings."
+    },
+    "/attendance/{attendanceId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Daily attendance status records."
+    },
+    "/lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/LessonHomework" },
+      "description": "Daily lessons and homework assignments."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Official school circulars and announcements."
+    },
+    "/meetingRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/MeetingRequest" },
+      "description": "Parent appointment and review requests."
+    },
+    "/auditLogs/{auditId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable administrative audit trail."
+    }
+  }
+}
